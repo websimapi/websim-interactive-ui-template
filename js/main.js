@@ -1,17 +1,9 @@
-import { initializeSidebar } from './modules/sidebar.js';
+import { initializeUI } from './modules/uiComponents.js';
 import { initializeCards } from './modules/cards.js';
-import { initializeNotifications } from './modules/notifications.js';
-import { initializeUserMenu } from './modules/userMenu.js';
-import { initializeModal } from './modules/modal.js';
 import { initializeChart } from './modules/chart.js';
-import { initializeSearch } from './modules/search.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  initializeSidebar();
+  initializeUI();
   initializeCards();
-  initializeNotifications();
-  initializeUserMenu();
-  initializeModal();
   initializeChart();
-  initializeSearch();
 });
