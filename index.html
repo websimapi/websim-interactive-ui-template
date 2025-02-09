@@ -1,0 +1,127 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive UI Template</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav class="sidebar">
+      <div class="sidebar-toggle">
+        <svg class="hamburger" viewBox="0 0 100 100" width="32" height="32">
+          <rect y="20" width="100" height="10" rx="5"></rect>
+          <rect y="45" width="100" height="10" rx="5"></rect>
+          <rect y="70" width="100" height="10" rx="5"></rect>
+        </svg>
+      </div>
+      <div class="sidebar-content">
+        <div class="nav-item" data-panel="dashboard">Dashboard</div>
+        <div class="nav-item" data-panel="analytics">Analytics</div>
+        <div class="nav-item" data-panel="settings">Settings</div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search...">
+          <div class="search-results"></div>
+        </div>
+        <div class="user-menu">
+          <div class="notifications">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+            </svg>
+            <div class="notification-badge">3</div>
+            <div class="notification-panel"></div>
+          </div>
+          <div class="profile-menu">
+            <div class="avatar"></div>
+            <div class="dropdown-menu">
+              <div class="menu-item">Profile</div>
+              <div class="menu-item">Settings</div>
+              <div class="menu-item">Logout</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="panels-container">
+        <section class="panel active" id="dashboard">
+          <div class="grid-layout">
+            <div class="card draggable">
+              <div class="card-header">
+                <h3>Quick Actions</h3>
+                <div class="card-controls">
+                  <button class="minimize"></button>
+                  <button class="maximize"></button>
+                  <button class="close"></button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="quick-actions">
+                  <button class="action-btn">Action 1</button>
+                  <button class="action-btn">Action 2</button>
+                  <button class="action-btn">Action 3</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card draggable">
+              <div class="card-header">
+                <h3>Interactive Chart</h3>
+                <div class="card-controls">
+                  <button class="minimize"></button>
+                  <button class="maximize"></button>
+                  <button class="close"></button>
+                </div>
+              </div>
+              <div class="card-content">
+                <canvas id="chartCanvas"></canvas>
+              </div>
+            </div>
+
+            <div class="card draggable">
+              <div class="card-header">
+                <h3>Data Grid</h3>
+                <div class="card-controls">
+                  <button class="minimize"></button>
+                  <button class="maximize"></button>
+                  <button class="close"></button>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="data-grid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="analytics"></section>
+        <section class="panel" id="settings"></section>
+      </div>
+    </main>
+
+    <div class="modal-container">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Modal Title</h3>
+          <button class="close-modal">×</button>
+        </div>
+        <div class="modal-content"></div>
+        <div class="modal-footer">
+          <button class="modal-btn cancel">Cancel</button>
+          <button class="modal-btn confirm">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="js/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
