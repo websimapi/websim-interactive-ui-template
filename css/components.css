@@ -1,10 +1,8 @@
 .card {
-  position: relative;
-  transform-origin: center;
   background-color: var(--surface-color);
   border-radius: var(--border-radius);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s, opacity 0.3s;
+  transition: transform var(--transition-speed);
   min-height: 200px;
   max-height: 500px;
   overflow: auto;
@@ -15,11 +13,6 @@
   transform: scale(1.02);
 }
 
-.card.closing {
-  transform: scale(0.8);
-  opacity: 0;
-}
-
 .card.maximized {
   position: fixed;
   top: 1rem;
@@ -28,15 +21,6 @@
   bottom: 1rem;
   z-index: 1000;
   max-height: none;
-}
-
-.card.minimized .card-header {
-  border-bottom: none;
-}
-
-.card .card-title {
-  font-weight: 500;
-  color: var(--text-color);
 }
 
 .card-header {
@@ -71,7 +55,7 @@
 .search-container {
   position: relative;
   width: 250px;
-  transition: width var(--transition-speed);
+  transition: all var(--transition-speed);
 }
 
 .search-container:focus-within {
@@ -134,8 +118,14 @@
   max-height: 400px;
   overflow: auto;
   display: none;
-  transform-origin: top right;
-  animation: scaleIn 0.2s ease-out;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  cursor: pointer;
 }
 
 .dropdown-menu {
@@ -147,19 +137,6 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   width: 200px;
   display: none;
-  transform-origin: top right;
-  animation: scaleIn 0.2s ease-out;
-}
-
-@keyframes scaleIn {
-  from {
-    transform: scale(0.9);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
 }
 
 .menu-item {
@@ -169,14 +146,6 @@
 
 .menu-item:hover {
   background-color: rgba(0, 0, 0, 0.05);
-}
-
-.avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: var(--primary-color);
-  cursor: pointer;
 }
 
 .modal-container {
@@ -235,6 +204,37 @@
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
+.sidebar-toggle {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-speed);
+}
+
+.sidebar-toggle.active {
+  transform: rotate(90deg);
+}
+
+.hamburger rect {
+  fill: var(--text-color);
+  transition: transform var(--transition-speed);
+}
+
+.sidebar-toggle.active .hamburger rect:nth-child(1) {
+  transform: rotate(45deg) translate(13px, 13px);
+}
+
+.sidebar-toggle.active .hamburger rect:nth-child(2) {
+  opacity: 0;
+}
+
+.sidebar-toggle.active .hamburger rect:nth-child(3) {
+  transform: rotate(-45deg) translate(13px, -13px);
+}
+
 @media (max-width: 768px) {
   .card-header {
     padding: 0.5rem;
@@ -259,5 +259,24 @@
 
   .dropdown-menu {
     width: 180px;
+  }
+
+  .search-container:focus-within {
+    width: 200px;
+  }
+
+  .card {
+    margin: 0.5rem 0;
+  }
+
+  .notification-panel,
+  .dropdown-menu {
+    position: fixed;
+    top: var(--topbar-height);
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: calc(100vh - var(--topbar-height));
+    border-radius: 0;
   }
 }
