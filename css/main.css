@@ -15,85 +15,74 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--background-color);
   color: var(--text-color);
+  overflow-x: hidden;
 }
 
 .app-container {
   display: grid;
   grid-template-columns: auto 1fr;
   min-height: 100vh;
+  position: relative;
 }
 
 .sidebar {
   background-color: var(--surface-color);
   width: 250px;
+  height: 100vh;
+  position: fixed;
   transition: transform var(--transition-speed);
   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
 }
 
 .sidebar.collapsed {
-  transform: translateX(-200px);
-}
-
-.sidebar-toggle {
-  padding: 1rem;
-  cursor: pointer;
-}
-
-.hamburger rect {
-  fill: var(--text-color);
-  transition: transform var(--transition-speed);
-}
-
-.sidebar-content {
-  padding: 1rem;
-}
-
-.nav-item {
-  padding: 0.75rem 1rem;
-  margin: 0.5rem 0;
-  border-radius: var(--border-radius);
-  cursor: pointer;
-  transition: background-color var(--transition-speed);
-}
-
-.nav-item:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateX(-250px);
 }
 
 .main-content {
-  display: flex;
-  flex-direction: column;
+  margin-left: 250px;
+  transition: margin var(--transition-speed);
+  width: 100%;
 }
 
-.top-bar {
-  background-color: var(--surface-color);
-  padding: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+.sidebar.collapsed + .main-content {
+  margin-left: 0;
 }
 
 .panels-container {
-  flex: 1;
-  padding: 1rem;
-  overflow: auto;
+  padding: 0.5rem;
 }
 
-.panel {
-  display: none;
-}
+@media (max-width: 768px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
 
-.panel.active {
-  display: block;
-}
+  .sidebar {
+    transform: translateX(-250px);
+  }
 
-.grid-layout {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
-  padding: 1rem;
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .grid-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .search-container {
+    width: 100% !important;
+    max-width: 200px;
+  }
+
+  .top-bar {
+    padding: 0.5rem !important;
+  }
 }

@@ -3,11 +3,24 @@
   border-radius: var(--border-radius);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   transition: transform var(--transition-speed);
+  min-height: 200px;
+  max-height: 500px;
+  overflow: auto;
 }
 
 .card.dragging {
   opacity: 0.8;
   transform: scale(1.02);
+}
+
+.card.maximized {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  max-height: none;
 }
 
 .card-header {
@@ -41,7 +54,8 @@
 
 .search-container {
   position: relative;
-  width: 300px;
+  width: 250px;
+  transition: width var(--transition-speed);
 }
 
 .search-input {
@@ -93,10 +107,12 @@
   position: absolute;
   top: 100%;
   right: 0;
-  width: 300px;
+  width: 280px;
   background-color: var(--surface-color);
   border-radius: var(--border-radius);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  max-height: 400px;
+  overflow: auto;
   display: none;
 }
 
@@ -115,6 +131,7 @@
   background-color: var(--surface-color);
   border-radius: var(--border-radius);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 200px;
   display: none;
 }
 
@@ -181,4 +198,31 @@
 .modal-btn.cancel {
   background-color: transparent;
   border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .card-header {
+    padding: 0.5rem;
+  }
+
+  .card-content {
+    padding: 0.5rem;
+  }
+
+  .modal {
+    width: 95%;
+    margin: 1rem;
+  }
+
+  .notification-panel {
+    width: 100%;
+    left: 0;
+    right: 0;
+    position: fixed;
+    top: 60px;
+  }
+
+  .dropdown-menu {
+    width: 180px;
+  }
 }

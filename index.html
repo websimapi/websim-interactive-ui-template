@@ -2,7 +2,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interactive UI Template</title>
+  <title>UI</title>
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
@@ -11,23 +11,35 @@
   <div class="app-container">
     <nav class="sidebar">
       <div class="sidebar-toggle">
-        <svg class="hamburger" viewBox="0 0 100 100" width="32" height="32">
+        <svg class="hamburger" viewBox="0 0 100 100" width="24" height="24">
           <rect y="20" width="100" height="10" rx="5"></rect>
           <rect y="45" width="100" height="10" rx="5"></rect>
           <rect y="70" width="100" height="10" rx="5"></rect>
         </svg>
       </div>
       <div class="sidebar-content">
-        <div class="nav-item" data-panel="dashboard">Dashboard</div>
-        <div class="nav-item" data-panel="analytics">Analytics</div>
-        <div class="nav-item" data-panel="settings">Settings</div>
+        <div class="nav-item" data-panel="dashboard">
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+        </div>
+        <div class="nav-item" data-panel="analytics">
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/>
+          </svg>
+        </div>
+        <div class="nav-item" data-panel="settings">
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+          </svg>
+        </div>
       </div>
     </nav>
 
     <main class="main-content">
       <header class="top-bar">
         <div class="search-container">
-          <input type="text" class="search-input" placeholder="Search...">
+          <input type="text" class="search-input" placeholder="🔍">
           <div class="search-results"></div>
         </div>
         <div class="user-menu">
@@ -40,11 +52,7 @@
           </div>
           <div class="profile-menu">
             <div class="avatar"></div>
-            <div class="dropdown-menu">
-              <div class="menu-item">Profile</div>
-              <div class="menu-item">Settings</div>
-              <div class="menu-item">Logout</div>
-            </div>
+            <div class="dropdown-menu"></div>
           </div>
         </div>
       </header>
@@ -54,25 +62,6 @@
           <div class="grid-layout">
             <div class="card draggable">
               <div class="card-header">
-                <h3>Quick Actions</h3>
-                <div class="card-controls">
-                  <button class="minimize"></button>
-                  <button class="maximize"></button>
-                  <button class="close"></button>
-                </div>
-              </div>
-              <div class="card-content">
-                <div class="quick-actions">
-                  <button class="action-btn">Action 1</button>
-                  <button class="action-btn">Action 2</button>
-                  <button class="action-btn">Action 3</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="card draggable">
-              <div class="card-header">
-                <h3>Interactive Chart</h3>
                 <div class="card-controls">
                   <button class="minimize"></button>
                   <button class="maximize"></button>
@@ -83,20 +72,6 @@
                 <canvas id="chartCanvas"></canvas>
               </div>
             </div>
-
-            <div class="card draggable">
-              <div class="card-header">
-                <h3>Data Grid</h3>
-                <div class="card-controls">
-                  <button class="minimize"></button>
-                  <button class="maximize"></button>
-                  <button class="close"></button>
-                </div>
-              </div>
-              <div class="card-content">
-                <div class="data-grid"></div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -104,20 +79,6 @@
         <section class="panel" id="settings"></section>
       </div>
     </main>
-
-    <div class="modal-container">
-      <div class="modal">
-        <div class="modal-header">
-          <h3>Modal Title</h3>
-          <button class="close-modal">×</button>
-        </div>
-        <div class="modal-content"></div>
-        <div class="modal-footer">
-          <button class="modal-btn cancel">Cancel</button>
-          <button class="modal-btn confirm">Confirm</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
