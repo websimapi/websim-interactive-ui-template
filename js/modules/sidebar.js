@@ -1,6 +1,6 @@
 export function initializeSidebar() {
   const sidebar = document.querySelector('.sidebar');
-  const toggle = document.querySelector('.sidebar-toggle');
+  const toggle = document.querySelector('.mobile-toggle');
   const navItems = document.querySelectorAll('.nav-item');
   const panels = document.querySelectorAll('.panel');
   const mobileOverlay = document.createElement('div');
@@ -19,62 +19,31 @@ export function initializeSidebar() {
   navItems.forEach(item => {
     item.addEventListener('click', () => {
       const targetPanel = item.dataset.panel;
-      
       panels.forEach(panel => panel.classList.remove('active'));
       document.getElementById(targetPanel).classList.add('active');
-      
       navItems.forEach(navItem => navItem.classList.remove('active'));
       item.classList.add('active');
-
-      if (window.innerWidth <= 768) {
-        toggleSidebar();
-      }
+      if (window.innerWidth <= 768) toggleSidebar();
     });
   });
 
-  // Add active state to current panel on load
-  const currentPanel = document.querySelector('.panel.active');
-  if (currentPanel) {
-    const currentNavItem = document.querySelector(`[data-panel="${currentPanel.id}"]`);
-    if (currentNavItem) {
-      currentNavItem.classList.add('active');
-    }
-  }
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 768) {
-      sidebar.classList.remove('mobile-open');
-      mobileOverlay.classList.remove('active');
-    }
-  });
-
-  // Handle swipe gestures for mobile
+  // Handle swipe gestures
   let touchStartX = 0;
-  let touchEndX = 0;
-
   document.addEventListener('touchstart', e => {
     touchStartX = e.changedTouches[0].screenX;
   }, { passive: true });
 
   document.addEventListener('touchend', e => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-  }, { passive: true });
-
-  function handleSwipe() {
-    const SWIPE_THRESHOLD = 50;
-    const difference = touchStartX - touchEndX;
-
-    if (Math.abs(difference) < SWIPE_THRESHOLD) return;
-
-    if (difference > 0) { // Swipe left
+    const touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) < 50) return;
+    
+    if (diff > 0) {
       sidebar.classList.remove('mobile-open');
       mobileOverlay.classList.remove('active');
-    } else { // Swipe right
-      if (touchStartX < 50) { // Only if swipe starts near the edge
-        sidebar.classList.add('mobile-open');
-        mobileOverlay.classList.add('active');
-      }
+    } else if (touchStartX < 50) {
+      sidebar.classList.add('mobile-open');
+      mobileOverlay.classList.add('active');
     }
-  }
+  }, { passive: true });
 }
