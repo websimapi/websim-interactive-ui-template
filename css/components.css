@@ -1,8 +1,10 @@
 .card {
+  position: relative;
+  transform-origin: center;
   background-color: var(--surface-color);
   border-radius: var(--border-radius);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  transition: transform var(--transition-speed);
+  transition: transform 0.3s, opacity 0.3s;
   min-height: 200px;
   max-height: 500px;
   overflow: auto;
@@ -13,6 +15,11 @@
   transform: scale(1.02);
 }
 
+.card.closing {
+  transform: scale(0.8);
+  opacity: 0;
+}
+
 .card.maximized {
   position: fixed;
   top: 1rem;
@@ -21,6 +28,15 @@
   bottom: 1rem;
   z-index: 1000;
   max-height: none;
+}
+
+.card.minimized .card-header {
+  border-bottom: none;
+}
+
+.card .card-title {
+  font-weight: 500;
+  color: var(--text-color);
 }
 
 .card-header {
@@ -56,6 +72,10 @@
   position: relative;
   width: 250px;
   transition: width var(--transition-speed);
+}
+
+.search-container:focus-within {
+  width: 300px;
 }
 
 .search-input {
@@ -114,14 +134,8 @@
   max-height: 400px;
   overflow: auto;
   display: none;
-}
-
-.avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: var(--primary-color);
-  cursor: pointer;
+  transform-origin: top right;
+  animation: scaleIn 0.2s ease-out;
 }
 
 .dropdown-menu {
@@ -133,6 +147,19 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   width: 200px;
   display: none;
+  transform-origin: top right;
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .menu-item {
@@ -142,6 +169,14 @@
 
 .menu-item:hover {
   background-color: rgba(0, 0, 0, 0.05);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  cursor: pointer;
 }
 
 .modal-container {
