@@ -1,14 +1,22 @@
 export function initializeModal() {
+  // Only initialize if modal elements exist
   const modalContainer = document.querySelector('.modal-container');
-  const closeButton = document.querySelector('.close-modal');
-  const cancelButton = document.querySelector('.modal-btn.cancel');
+  if (!modalContainer) return;
+
+  const closeButton = modalContainer.querySelector('.close-modal');
+  const cancelButton = modalContainer.querySelector('.modal-btn.cancel');
 
   function closeModal() {
     modalContainer.style.display = 'none';
   }
 
-  closeButton.addEventListener('click', closeModal);
-  cancelButton.addEventListener('click', closeModal);
+  if (closeButton) {
+    closeButton.addEventListener('click', closeModal);
+  }
+
+  if (cancelButton) {
+    cancelButton.addEventListener('click', closeModal);
+  }
 
   modalContainer.addEventListener('click', e => {
     if (e.target === modalContainer) {
